@@ -3,19 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZaloMini - Chat & Chơi Game Online (GitHub Pages)</title>
+    <title>ZaloMini - Tài khoản, Chat & Cờ Caro Online</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Thư viện PeerJS giúp chơi online không cần server Node.js -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
-    <!-- MÀN HÌNH ĐĂNG NHẬP -->
-    <div id="login-screen" class="screen">
-        <div class="login-card">
-            <h1>ZaloMini</h1>
-            <p>Nhập tên để nhận mã ID kết bạn & chơi game online</p>
-            <input type="text" id="username-input" placeholder="Nhập tên của bạn..." maxlength="25">
-            <button id="login-btn">Vào ngay</button>
+    <!-- MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ -->
+    <div id="auth-screen" class="screen">
+        <div class="auth-card">
+            <h1 id="auth-title">Đăng nhập ZaloMini</h1>
+            <p id="auth-subtitle">Dùng tài khoản để giữ ID, bạn bè và tin nhắn</p>
+
+            <input type="text" id="auth-name" placeholder="Tên hiển thị (khi đăng ký)" class="hidden" maxlength="25">
+            <input type="email" id="auth-email" placeholder="Email" autocomplete="email">
+            <input type="password" id="auth-password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password">
+
+            <button id="auth-submit-btn">Đăng nhập</button>
+            <div class="auth-switch">
+                <span id="switch-text">Chưa có tài khoản?</span>
+                <a href="#" id="switch-mode-link">Đăng ký ngay</a>
+            </div>
+            <div id="auth-error" class="auth-error hidden"></div>
         </div>
     </div>
 
@@ -23,26 +31,29 @@
     <div id="main-screen" class="screen hidden">
         <aside class="sidebar">
             <div class="profile-box">
-                <strong id="my-name"></strong>
+                <div class="profile-top">
+                    <strong id="my-name"></strong>
+                    <button id="logout-btn" title="Đăng xuất">Thoát</button>
+                </div>
                 <div class="my-id-row">
-                    ID: <span id="my-id">Đang tạo...</span>
+                    ID: <span id="my-id"></span>
                     <button id="copy-id-btn">Sao chép</button>
                 </div>
             </div>
 
             <div class="search-box">
-                <input type="text" id="search-id-input" placeholder="Nhập ID bạn bè...">
-                <button id="connect-btn">Kết bạn</button>
+                <input type="text" id="search-id-input" placeholder="Nhập ID bạn bè (VD: ZM-123456)...">
+                <button id="add-friend-btn">Kết bạn</button>
             </div>
             <div id="status-msg" class="status-msg hidden"></div>
 
-            <div class="friends-header">Danh sách bạn bè đã kết nối</div>
+            <div class="friends-header">Danh sách bạn bè</div>
             <ul id="friends-list" class="friends-list"></ul>
         </aside>
 
         <main class="content-area">
             <div id="empty-state" class="empty-state">
-                <p>Gửi mã ID của bạn cho bạn bè hoặc nhập ID của họ để kết bạn, chat và chơi Cờ Caro Online!</p>
+                <p>Nhập mã ID bạn bè để kết bạn, nhắn tin lưu lịch sử và rủ chơi Cờ Caro Online!</p>
             </div>
 
             <div id="chat-container" class="chat-container hidden">
@@ -74,6 +85,6 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
